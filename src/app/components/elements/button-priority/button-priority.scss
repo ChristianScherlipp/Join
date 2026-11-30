@@ -55,7 +55,7 @@ $priority-icon-filters: (
         border: none;
         border-radius: 0.625rem;
         background: $background-primary;
-        box-shadow: 0 0 4px 0 rgb(0 0 0 / 25%);
+        box-shadow: $field-shadow;
         color: $text-secondary;
         font-family: inherit;
         font-size: 1.3125rem;
@@ -74,7 +74,7 @@ $priority-icon-filters: (
         &:hover,
         &.is-active {
             box-shadow: none;
-            color: $background-primary;
+            color: $text-on-color;
             font-weight: 700;
         }
     }
@@ -98,5 +98,18 @@ $priority-icon-filters: (
         &__btn--#{$name}.is-active &__icon {
             filter: none;
         }
+    }
+}
+
+/* Dark mode: hover looks like the Clear button, colors only when active. */
+:host-context([data-theme='dark']) .priority__btn:not(.is-active):hover {
+    background: transparent;
+    box-shadow: 0 0 0 2px $btn-hover, $btn-hover-shadow;
+    color: $btn-hover;
+}
+
+@each $name, $filter in $priority-icon-filters {
+    :host-context([data-theme='dark']) .priority__btn--#{$name}:not(.is-active):hover .priority__icon {
+        filter: $filter;
     }
 }

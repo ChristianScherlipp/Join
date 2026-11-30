@@ -25,10 +25,11 @@ dialog {
   padding: 0;
   overflow: hidden;
 
-  border: none;
+  border: 1px solid $card-border;
   border-radius: 30px;
-  background: #fff;
-  color: $background-secondary;
+  background: $background-primary;
+  box-shadow: $dialog-shadow;
+  color: $text-darkblue;
   font-family: 'Inter', sans-serif;
 
   z-index: 999;
@@ -71,7 +72,7 @@ dd {
 }
 
 dt {
-  color: #42526e;
+  color: $text-blue;
   font-size: fluid(16, 20);
   font-weight: 700;
 }
@@ -81,7 +82,7 @@ footer {
   flex: 0 0 auto;
   box-sizing: border-box;
   padding: 24px 40px;
-  background: #fff;
+  background: $background-primary;
 }
 
 header {
@@ -102,7 +103,7 @@ header {
     align-content: end;
 
     &:hover:not(:disabled) {
-      background: #f1f2f3;
+      background: $hover-list;
     }
   }
 }
@@ -140,7 +141,7 @@ header {
   }
 
   &::-webkit-scrollbar-thumb {
-    background: #c4c4c4;
+    background: $scrollbar-thumb;
     border-radius: 16px;
   }
 
@@ -161,7 +162,7 @@ section {
 
   h2 {
     margin: 0 0 12px;
-    color: #42526e;
+    color: $text-blue;
     font-size: fluid(16, 20);
     font-weight: 700;
   }
@@ -197,7 +198,7 @@ ul {
   margin: 0;
   padding: 0;
   list-style: none;
-  box-shadow: 0 0 4px rgb(0 0 0 / 30%);
+  box-shadow: $list-box-shadow;
   border-radius: 0.625rem;
 
   li {
@@ -240,7 +241,7 @@ footer {
 }
 
 .hyphen {
-  color: #d1d1d1;
+  color: $border-color;
   font-size: x-large;
 }
 
@@ -269,7 +270,7 @@ button {
 .assigned-list {
   max-height: 178px;
   overflow-y: auto;
-  box-shadow: 0 0 4px rgb(0 0 0 / 30%);
+  box-shadow: $list-box-shadow;
   border-radius: 0.625rem;
   
 
@@ -296,7 +297,7 @@ button {
   }
 
   &::-webkit-scrollbar-thumb {
-    background: #c4c4c4;
+    background: $scrollbar-thumb;
     border-radius: 16px;
   }
 

@@ -36,7 +36,7 @@
     }
 
     &::-webkit-scrollbar-thumb {
-      background: #c4c4c4;
+      background: $scrollbar-thumb;
       border-radius: 16px;
     }
 
@@ -62,7 +62,7 @@
     }
 
     &:hover:not(:disabled) {
-      background: #f1f2f3;
+      background: $hover-list;
     }
 
     &:disabled {
@@ -79,7 +79,7 @@
     flex-shrink: 0;
     width: 24px;
     height: 24px;
-    background-color: $background-secondary;
+    background-color: $text-darkblue;
 
     mask: url('../../../../../public/assets/icons/uncheckt.svg') center / contain no-repeat;
 

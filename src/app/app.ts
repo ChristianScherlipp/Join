@@ -5,6 +5,7 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { NavBar } from './components/nav-bar/nav-bar';
 import { Header } from './components/header/header';
+import { ThemeService } from './services/theme-service';
 
 /**
  * Root component with navigation, header and the outlet for the pages.
@@ -20,6 +21,9 @@ export class App {
   protected readonly title = signal('join');
 
   private readonly router = inject(Router)
+
+  /**Injected here so the saved theme  is applied right at app start. */
+  private readonly themeServive = inject(ThemeService);
 
   /**The current url, starting with the url of the first page load. */
   private readonly currentUrl = toSignal(

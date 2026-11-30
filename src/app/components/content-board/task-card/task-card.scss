@@ -16,15 +16,20 @@
   border-radius: 1.5rem;
   background-color: $background-primary;
   box-shadow: 0 0 0.625rem 0.1875rem rgba(0, 0, 0, 0.08);
-  border: 2px solid transparent;
+  border: 2px solid $card-border;
   cursor: grab;
-  transition: border-color 100ms ease;
+  transition: border-color 100ms ease, box-shadow 100ms ease, background-color 100ms ease;
   flex: 1;
   min-width: 0;
 }
 
+.task-card:hover {
+  background-color: $card-hover-bg;
+  box-shadow: $card-hover-shadow;
+}
+
 .task-card:active {
-  border-color: $hover-secondary;
+  border-color: $second-tow;
 }
 
 .task-card__text {

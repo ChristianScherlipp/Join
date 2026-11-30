@@ -20,9 +20,10 @@
     flex-direction: column;
     gap: 28px;
 
-    background: #fff;
+    background: $background-primary;
+    border: 1px solid $card-border;
     border-radius: 30px;
-    box-shadow: 0 0 14px 3px #00000024;
+    box-shadow: $auth-card-shadow;
 
     header {
         position: relative;
@@ -37,11 +38,15 @@
             top: 50%;
             transform: translateY(-50%);
         }
+
+        app-button-back ::ng-deep .btn-back__img {
+            filter: $back-icon-filter;
+        }
     }
 
     h1 {
         margin: 0;
-        color: #000;
+        color: $text-secondary;
         text-align: center;
         font-size: 61px;
         line-height: 1.2;
@@ -52,7 +57,7 @@
             width: 94px;
             height: 2px;
             margin: 10px auto 0;
-            background: #29abe2;
+            background: $second-tow;
         }
     }
 }
@@ -71,22 +76,25 @@
         height: 40px;
         padding: 0 48px 0 12px;
 
-        border: 1px solid #aaa;
+        border: 1px solid $search-border;
         border-radius: 7px;
-        background: #fff;
-        color: $background-secondary;
+        background: $background-primary;
+        color: $text-darkblue;
+        box-shadow: $auth-field-shadow;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
 
         font: inherit;
         font-size: 20px;
 
         &:focus {
-            border-color: #29abe2;
+            border-color: $signup-field-focus;
             outline: 2px solid rgb(41 171 226 / 15%);
+            box-shadow: $auth-field-focus-shadow;
         }
     }
 
     &--error input {
-        border-color: #e60026;
+        border-color: $error;
     }
 
     .input-icon {
@@ -123,7 +131,7 @@
     }
 
     &:focus-visible {
-        outline: 2px solid #29abe2;
+        outline: 2px solid $second-tow;
         outline-offset: 2px;
     }
 }
@@ -132,7 +140,7 @@
 .field-error {
     display: block;
     margin-top: 4px;
-    color: #e60026;
+    color: $error;
     font-size: 12px;
     line-height: 1.3;
     overflow-wrap: anywhere;
@@ -140,7 +148,7 @@
 
 .signup-card__error {
     margin: 0;
-    color: #e60026;
+    color: $error;
     text-align: center;
     overflow-wrap: anywhere;
 }
@@ -154,7 +162,7 @@
     gap: 6px;
     margin: 8px 0 0;
 
-    color: #777;
+    color: $text-grey;
     font-size: 16px;
 
     input[type='checkbox'] {
@@ -165,7 +173,7 @@
         height: 20px;
         margin: 0;
 
-        background-color: $background-secondary;
+        background-color: $checkbox-color;
         cursor: pointer;
 
         mask: url('/assets/icons/uncheckt.svg') center / contain no-repeat;
@@ -182,7 +190,7 @@
     }
 
     a {
-        color: #164b65;
+        color: $link;
         text-decoration: none;
 
         &:hover {
@@ -203,6 +211,16 @@ app-button-primary {
 
 .button-sing-up {
     font-size: 21px;
+}
+
+.button-sing-up ::ng-deep .btn-primary {
+    box-shadow: $auth-btn-shadow;
+    transition: background-color 150ms ease, box-shadow 150ms ease;
+
+    &:hover:not(:disabled) {
+        background-color: $auth-btn-hover-bg;
+        box-shadow: $auth-btn-hover-shadow;
+    }
 }
 
 /* Mobile Ansicht bis einschließlich 320px Breite. */

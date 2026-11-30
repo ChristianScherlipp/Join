@@ -1,7 +1,7 @@
 <main class="login-page" [class.play-intro]="playIntro" [class.is-signup]="isSignup()">
     <!-- Reserves the logo's final position during the animation. -->
     <div class="login-page__logo-slot">
-        <img class="login-page__logo" src="assets/icons/join_logo.svg" alt="JOIN Logo" />
+        <app-theme-toggle-logo class="login-page__logo" />
     </div>
 
     @if (!isSignup()) {

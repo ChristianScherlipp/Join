@@ -27,6 +27,8 @@
 }
 
 .header {
+    background-color: $background-primary;
+    border-bottom: 1px solid $nav-border;
     box-shadow: 0 0.25rem 0.25rem rgba(0, 0, 0, 0.1);
     position: relative;
     z-index: 1;
@@ -88,6 +90,7 @@
     }
 
     img {
+        filter: $icon-invert;
         transition: all 100ms ease-in-out;
 
         &:hover {
@@ -154,8 +157,8 @@
         cursor: pointer;
 
         &:hover {
-            background-color: $hover-primary;
-            color: white;
+            background-color: $nav-hover-bg;
+            color: $nav-hover-text;
             border-radius: 0;
         }
     }

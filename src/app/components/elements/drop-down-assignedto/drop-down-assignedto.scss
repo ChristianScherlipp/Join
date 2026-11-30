@@ -27,13 +27,13 @@
         height: 3rem;
         padding: 0 1rem;
         border-radius: 0.625rem;
-        background: $background-primary;
-        box-shadow: 0 0 4px rgb(0 0 0 / 25%);
+        background: $field-bg;
+        box-shadow: $field-shadow;
         cursor: pointer;
     }
 
     &__box.is-open &__field {
-        border: 1px solid $hover-primary;
+        border: 1px solid $accent-hover;
     }
 
     &__input {
@@ -46,6 +46,10 @@
         font-family: inherit;
         font-size: fluid(16, 20);
         cursor: pointer;
+
+        &::placeholder {
+            color: $text-grey;
+        }
     }
 
     &__toggle {
@@ -73,7 +77,7 @@
 
     &__list {
         position: absolute;
-        top: 100%;
+        top: calc(100% + 5px);
         left: 0;
         z-index: 10;
         width: 100%;
@@ -82,9 +86,10 @@
         padding: 0.25rem;
         overflow-y: auto;
         list-style: none;
+        border: 1px solid $dropdown-border;
         border-radius: 0.625rem;
         background: $background-primary;
-        box-shadow: 0 0 4px 0 rgb(0 0 0 / 25%);
+        box-shadow: $dropdown-shadow;
     }
 
     &__option {
@@ -109,7 +114,7 @@
 
         &.is-selected {
             background: $btn-after;
-            color: $background-primary;
+            color: $text-on-color;
         }
     }
 
@@ -132,7 +137,7 @@
     &__check {
         width: 1.5rem;
         height: 1.5rem;
-        filter: brightness(0) saturate(100%) invert(19%) sepia(8%) saturate(2082%) hue-rotate(175deg) brightness(89%) contrast(91%);
+        filter: $icon-tint;
     }
 
     &__option.is-selected &__check {

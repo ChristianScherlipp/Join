@@ -6,12 +6,13 @@ import { map } from 'rxjs';
 import { ButtonPrimary } from '../elements/button-primary/button-primary';
 import { Login } from './login/login';
 import { Signup } from './signup/signup';
+import { ThemeToggleLogo } from '../elements/theme-toggle-logo/theme-toggle-logo';
 
 // Remembers the intro until the browser page is reloaded.
 let loginIntroShown = false;
 
 @Component({
-  imports: [ButtonPrimary, Login, Signup, RouterLink],
+  imports: [ButtonPrimary, Login, Signup, RouterLink, ThemeToggleLogo],
   selector: 'app-content-login',
   styleUrl: './content-login.scss',
   templateUrl: './content-login.html',

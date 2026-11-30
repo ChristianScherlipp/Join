@@ -24,10 +24,11 @@ dialog {
   padding: 0;
   overflow: hidden;
 
-  border: none;
+  border: 1px solid $card-border;
   border-radius: 30px;
-  background: #fff;
-  color: $background-secondary;
+  background: $background-primary;
+  box-shadow: $dialog-shadow;
+  color: $text-darkblue;
   font-family: inherit;
 
   &[open] {
@@ -50,7 +51,7 @@ dialog {
 
   h1 {
     margin: 0;
-    color: #000;
+    color: $text-secondary;
     font-size: 48px;
     font-weight: 700;
     line-height: 1.2;
@@ -70,12 +71,12 @@ dialog {
   border: none;
   border-radius: 50%;
   background: transparent;
-  color: $background-secondary;
+  color: $text-darkblue;
   font-size: 2rem;
   cursor: pointer;
 
   &:hover:not(:disabled) {
-    background: #f1f2f3;
+    background: $hover-list;
   }
 
   &:focus-visible {
@@ -149,10 +150,10 @@ dialog {
   min-height: 44px;
   padding: 10px 14px;
 
-  border: 1px solid #e5e5e5;
+  border: 1px solid $field-border;
   border-radius: 8px;
-  background: #fff;
-  color: #000;
+  background: $field-bg;
+  color: $text-secondary;
   box-shadow: 0 0 4px rgb(0 0 0 / 25%);
   font: inherit;
 
@@ -162,11 +163,11 @@ dialog {
   }
 
   &.ng-invalid.ng-touched {
-    border-color: #b42318;
+    border-color: $error;
   }
 
   &::placeholder {
-    color: #737373;
+    color: $placeholder;
   }
 }
 
@@ -196,7 +197,7 @@ dialog {
 
 .error {
   margin: 4px 0 0;
-  color: #b42318;
+  color: $error;
   font-size: 14px;
   overflow-wrap: anywhere;
 }
@@ -209,11 +210,11 @@ dialog {
   justify-content: space-between;
   gap: 16px;
   padding: 24px 40px;
-  background: #fff;
+  background: $background-primary;
 
   p {
     margin: 0;
-    color: #000;
+    color: $text-secondary;
     font-size: 13px;
   }
 }
