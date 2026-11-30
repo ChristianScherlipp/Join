@@ -23,8 +23,9 @@
     </label>
 
     <label class="input-row" [class.input-row--error]="fieldError.isVisible('password')">
-        <input type="password" [type]="passwordVisible() ? 'text' : 'password'" name="password" placeholder="Password"
-            aria-label="Password" autocomplete="new-password" [(ngModel)]="form.password" />
+        <input [type]="passwordVisible() ? 'text' : 'password'" name="password" placeholder="Password"
+            aria-label="Password" autocomplete="new-password" [(ngModel)]="form.password"
+            (blur)="fieldError.check('password', form.password)" />
 
         @if (form.password.length > 0) {
         <button class="password-toggle" type="button" [attr.aria-label]="
@@ -45,7 +46,7 @@
     <label class="input-row" [class.input-row--error]="fieldError.isVisible('confirmPassword')">
         <input [type]="confirmPasswordVisible() ? 'text' : 'password'" name="confirmPassword"
             placeholder="Confirm Password" aria-label="Confirm Password" autocomplete="new-password"
-            [(ngModel)]="form.confirmPassword" />
+            [(ngModel)]="form.confirmPassword" (blur)="fieldError.checkConfirm(form.password, form.confirmPassword)" />
 
         @if (form.confirmPassword.length > 0) {
         <button class="password-toggle" type="button" [attr.aria-label]="
@@ -69,7 +70,7 @@
         <input type="checkbox" id="privacy" name="privacy" [ngModel]="form.privacy"
             (ngModelChange)="setPrivacy($event)">
         <label for="privacy">
-            I accept the <a href="#">Privacy policy</a>
+            I accept the <a routerLink="/privacy-policy">Privacy Policy</a>
         </label>
         @if (fieldError.isVisible('privacy')) {
         <span class="field-error" role="alert">{{ fieldError.message('privacy') }}</span>
@@ -80,8 +81,17 @@
     <p class="signup-card__error" role="alert">{{ errorMessage() }}</p>
     }
 
-    <app-button-primary widthStr="7.5rem" typeStr="dark" class="button-sing-up" buttonType="submit" [isDisabled]="saving()|| !form.name ||
-    !form.email.trim() || !form.password || !form.confirmPassword">Sign up</app-button-primary>
+    <app-button-primary widthStr="7.5rem" typeStr="dark" class="button-sing-up" buttonType="submit" [isDisabled]="
+    saving() ||
+    !form.name.trim() ||
+    !form.email.trim() ||
+    !form.password ||
+    !form.confirmPassword ||
+    form.password !== form.confirmPassword ||
+    !form.privacy
+  ">
+        Sign up
+    </app-button-primary>
 
 </form>
 

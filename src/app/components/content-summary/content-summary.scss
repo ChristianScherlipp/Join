@@ -130,6 +130,7 @@
 .summary__greeting-text {
     display: block;
     white-space: nowrap;
+    color: $text-darkblue;
 
     @include respond-below(1100px) {
         white-space: normal;
@@ -307,6 +308,7 @@
 
 .summary__label {
     font-size: 1.25rem;
+    color: $text-darkblue;
 
     @include respond-below(1100px) {
         font-size: fluid(16, 20);
@@ -331,6 +333,7 @@
 .summary__prio-label {
     font-size: 1rem;
     text-transform: capitalize;
+    color: $text-darkblue;
 }
 
 .summary__card-divider {
@@ -362,6 +365,7 @@
 
 .summary__date-part {
     white-space: nowrap;
+    color: $text-darkblue;
 }
 
 .summary__deadline-label {
@@ -435,6 +439,12 @@
 .summary__card:hover .summary__icon--todo,
 .summary__card:hover .summary__icon--done {
     background-color: $tile-contrast;
+}
+
+.summary__card:hover .summary__label,
+.summary__card:hover .summary__date-part,
+.summary__card:hover .summary__prio-label{
+    color: $tile-contrast;
 }
 
 .summary__card:hover .summary__icon--todo::after,
