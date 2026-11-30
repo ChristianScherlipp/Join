@@ -33,10 +33,10 @@
         <p class="login__error" role="alert">{{ errorMessage() }}</p>
         }
         <div class="login__actions">
-            <app-button-primary typeStr="dark" widthStr="5.5rem" buttonType="submit"
+            <app-button-primary typeStr="dark" buttonType="submit"
                 [isDisabled]="saving() || !form.email.trim() || !form.password">Log
                 in</app-button-primary>
-            <app-button-primary typeStr="light" widthStr="8.75rem" buttonType="button" [isDisabled]="saving()"
+            <app-button-primary class="guest-login" typeStr="light" buttonType="button" [isDisabled]="saving()"
                 (click)="guestLogin()">Guest Log in</app-button-primary>
         </div>
     </form>

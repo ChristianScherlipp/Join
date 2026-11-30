@@ -75,7 +75,7 @@
         margin-top: 4rem;
         width: 100%;
         min-width: 0;
-        max-width: 32.375rem;
+        max-width: 37.375rem;
     }
 
     &__footer {
@@ -131,10 +131,12 @@
 
         &__login {
             margin-top: 3rem;
+
         }
 
         &__signup {
             margin-top: 3rem;
+            margin-bottom: 2.625rem;
         }
     }
 }
@@ -259,8 +261,5 @@
             gap: 16px;
         }
 
-        .login-page__link {
-            font-size: 13px;
-        }
     }
 }

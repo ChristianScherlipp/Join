@@ -1,4 +1,5 @@
 @use 'abstract/variables' as *;
+@use 'abstract/mixins' as *;
 
 :host {
     display: block;
@@ -11,19 +12,31 @@
 }
 
 .signup-card {
-    width: 100%;
-    max-width: 598px;
-    margin: 0 auto;
-    padding: 40px 64px;
+    // max-width: 598px;
+    // width: 100%;
+    // margin: 0 auto;
+    // padding: 40px 64px;
+
+    // display: flex;
+    // flex-direction: column;
+    // gap: 28px;
+
+    // background: $background-primary;
+    // border: 1px solid $card-border;
+    // border-radius: 30px;
+    // box-shadow: $auth-card-shadow;
 
     display: flex;
     flex-direction: column;
-    gap: 28px;
 
-    background: $background-primary;
+    gap: 2rem;
+    padding: 2.5rem 4rem;
+    border-radius: 1.875rem;
+    background-color: $background-primary;
     border: 1px solid $card-border;
-    border-radius: 30px;
     box-shadow: $auth-card-shadow;
+    max-width: 37.375rem;
+    width: 100%;
 
     header {
         position: relative;
@@ -73,11 +86,11 @@
         display: block;
         width: 100%;
         min-width: 0;
-        height: 40px;
+        height: 48px;
         padding: 0 48px 0 12px;
 
         border: 1px solid $search-border;
-        border-radius: 7px;
+        border-radius: 0.625rem;
         background: $background-primary;
         color: $text-darkblue;
         box-shadow: $auth-field-shadow;
@@ -99,7 +112,7 @@
 
     .input-icon {
         position: absolute;
-        top: 20px;
+        top: 24px;
         right: 16px;
         width: 24px;
         height: 24px;
@@ -128,6 +141,9 @@
     img {
         width: 24px;
         height: 24px;
+        position: absolute;
+        top: 10px;
+        right: 4px;
     }
 
     &:focus-visible {
@@ -138,12 +154,13 @@
 
 /* Fehlermeldungen dürfen umbrechen und vergrößern das Formular. */
 .field-error {
-    display: block;
-    margin-top: 4px;
-    color: $error;
-    font-size: 12px;
-    line-height: 1.3;
-    overflow-wrap: anywhere;
+    position: absolute;
+    top: 100%;
+    left: 1rem;
+    margin-top: 0.25rem;
+    color: var(--error);
+    font-size: 0.875rem;
+    line-height: 1;
 }
 
 .signup-card__error {
@@ -187,6 +204,7 @@
 
     label {
         min-width: 0;
+        cursor: pointer;
     }
 
     a {
@@ -228,8 +246,8 @@ app-button-primary {
     .signup-card {
         width: 100%;
         min-height: 0;
-        padding: 24px 12px;
-        gap: 18px;
+        padding: 24px fluid(16, 24);
+        gap: 20px;
         border-radius: 24px;
 
         header {
@@ -242,7 +260,7 @@ app-button-primary {
         }
 
         h1 {
-            font-size: clamp(32px, 9vw, 40px);
+            font-size: 47px;
 
             &::after {
                 width: 72px;
@@ -257,7 +275,6 @@ app-button-primary {
 
     .privacy-row {
         margin-top: 16px;
-        font-size: 13px;
         gap: 4px;
 
         input[type='checkbox'] {
