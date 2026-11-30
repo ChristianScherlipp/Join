@@ -7,7 +7,7 @@
     </a>
     }
 
-    <img class="join-logo" src="./assets/icons/join_logo.svg" alt="Join Logo">
+    <app-theme-toggle-logo class="join-logo" />
     @if (isLoggedIn()) {
     <button class="avatar-button" type="button" (click)="toggleMenu()" aria-label="Benutzermenü"
       [attr.aria-expanded]="isMenuOpen()">

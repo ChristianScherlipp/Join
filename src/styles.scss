@@ -1,7 +1,10 @@
+@use 'base/theme';
+@use 'abstract/variables' as *;
+
 *{
   margin: 0;
   box-sizing: border-box;
-} 
+}
 
 @font-face {
   font-family: 'Inter';
@@ -23,29 +26,31 @@ input {
 body {
   margin: 0;
   font-family: 'Inter', sans-serif;
+  background-color: $page-bg;
+  color: $text-secondary;
 }
 
 @supports not selector(::-webkit-scrollbar) {
-    * {
-        scrollbar-width: thin;
-        scrollbar-color: #c4c4c4 transparent;
-    }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: $scrollbar-thumb transparent;
+  }
 }
-
 ::-webkit-scrollbar {
-    width: 0.475rem;
-    height: 0.475rem;
+  width: 0.475rem;
+  height: 0.475rem;
 }
 
 ::-webkit-scrollbar-track {
-    background: transparent;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-    background-color: #c4c4c4;
-    border-radius: 1rem;
+  background-color: #c4c4c4;
+  background-color: $scrollbar-thumb;
+  border-radius: 1rem;
 }
 
 ::-webkit-scrollbar-button {
-    display: none;
+  display: none;
 }

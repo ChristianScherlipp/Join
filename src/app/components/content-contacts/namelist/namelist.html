@@ -2,7 +2,7 @@
   <header class="toolbar">
     <button class="add-button" type="button" (click)="addRequested.emit()">
       Add new contact
-      <img src="./assets/icons/person_add.svg" alt="" />
+      <span class="add-button__icon" aria-hidden="true"></span>
     </button>
   </header>
 
@@ -43,6 +43,6 @@
     }
   </div>
   <button class="mobile-add-button" type="button" aria-label="Kontakt hinzufügen" (click)="addRequested.emit()">
-    <img src="./assets/icons/person_add.svg" alt="" />
+    <span class="mobile-add-button__icon" aria-hidden="true"></span>
   </button>
 </aside>

@@ -8,13 +8,14 @@ import {
 import { RouterLink, Router } from '@angular/router';
 import { InitialIcon } from '../elements/initial-icon/initial-icon';
 import { Supabase } from '../../services/supabase';
+import { ThemeToggleLogo } from '../elements/theme-toggle-logo/theme-toggle-logo';
 
 /**
  * Header with user menu.
  */
 @Component({
   selector: 'app-header',
-  imports: [InitialIcon, RouterLink],
+  imports: [InitialIcon, RouterLink, ThemeToggleLogo],
   templateUrl: './header.html',
   styleUrl: './header.scss',
 })

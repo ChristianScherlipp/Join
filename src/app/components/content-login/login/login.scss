@@ -9,7 +9,8 @@
     padding: 2.5rem 2rem 2.75rem;
     border-radius: 1.875rem;
     background-color: $background-primary;
-    box-shadow: 0 0 14px 3px rgba(0, 0, 0, 0.04);
+    border: 1px solid $card-border;
+    box-shadow: $auth-card-shadow;
 
     &__title {
         color: $text-secondary;
@@ -24,7 +25,7 @@
             width: 7.5rem;
             height: 3px;
             margin: 0.75rem auto 0;
-            background-color: $hover-secondary;
+            background-color: $second-tow;
         }
     }
 
@@ -45,9 +46,12 @@
         padding: 0 1rem;
         border: 1px solid $border-input;
         border-radius: 0.5rem;
+        box-shadow: $auth-field-shadow;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
 
         &:focus-within {
-            border-color: $hover-primary;
+            border-color: $field-focus;
+            box-shadow: $auth-field-focus-shadow;
         }
 
         img {
@@ -58,7 +62,7 @@
 
     &__field--error,
     &__field--error:focus-within {
-        border-color: #e60026;
+        border-color: $error;
     }
 
     &__field-error {
@@ -66,14 +70,14 @@
         top: 100%;
         left: 1rem;
         margin-top: 0.25rem;
-        color: #e60026;
+        color: $error;
         font-size: 0.875rem;
         line-height: 1;
     }
 
     &__error {
         margin: 0;
-        color: #e60026;
+        color: $error;
         text-align: center;
     }
 
@@ -132,7 +136,7 @@
         }
 
         &:focus-visible {
-            outline: 2px solid #29abe2;
+            outline: 2px solid $second-tow;
             outline-offset: 2px;
         }
     }

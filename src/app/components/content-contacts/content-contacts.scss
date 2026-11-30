@@ -6,7 +6,7 @@
   height: 100%;
   min-height: 0;
   font-family: 'Inter', Arial, sans-serif;
-  color: $background-secondary;
+  color: $contact-text;
 }
 
 .contacts-layout {
@@ -22,7 +22,7 @@
   min-height: 0;
   padding: 32px;
   overflow-y: auto;
-  background-color: #f6f7f8;
+  background-color: $background-main;
 }
 
 .error-message {
@@ -90,12 +90,12 @@
     border: none;
     border-radius: 50%;
     background: transparent;
-    color: #2a3647;
+    color: $text-darkblue;
     font-size: 32px;
     cursor: pointer;
 
     &:hover {
-      background: #e8edf0;
+      background: $back-hover-bg;
     }
 
     &:focus-visible {

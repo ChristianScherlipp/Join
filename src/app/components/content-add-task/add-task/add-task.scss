@@ -2,7 +2,7 @@
 @use 'abstract/mixins' as *;
 
 :host {
-    background-color: #F6F7F8;
+    background-color: $background-main;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -66,7 +66,7 @@
             position: sticky;
             bottom: 0;
             padding-bottom: fluid(24, 64);
-            background-color: #F6F7F8;
+            background-color: $background-main;
             z-index: 1;
             justify-content: flex-end;
 
@@ -126,7 +126,8 @@
                 padding: 0 fluid(12, 16, 320, 1100);
                 font-size: fluid(16, 18, 320, 1100);
 
-                img {
+                img,
+                .btn-primary__icon {
                     width: fluid(16, 20, 320, 1100);
                     height: fluid(16, 20, 320, 1100);
                 }
@@ -178,7 +179,7 @@
 
     &__divider {
         width: 1px;
-        background-color: #686868;
+        background-color: $border-input;
 
         @include respond-below(1100px) {
             display: none;
@@ -194,7 +195,7 @@
         top: 100%;
         left: 1.3rem;
         margin-top: 0.25rem;
-        color: #E60026;
+        color: $error;
         font-size: 1rem;
         line-height: 1;
     }
@@ -233,7 +234,8 @@
 
     &__input {
         padding: 0.75rem 1.31rem;
-        border: 1px solid #686868;
+        border: 1px solid $border-input;
+        background-color: $field-bg;
         border-radius: 0.625rem;
         font-size: 1rem;
         width: 100%;
@@ -245,15 +247,19 @@
             cursor: pointer;
         }
 
+        &:focus {
+            border-color: $accent-hover;
+        }
+
         &--error,
         &--error:focus {
-            border-color: #E60026;
+            border-color: $error;
         }
 
         &--text {
             font-family: inherit;
             font-size: 1.25rem;
-            color: #000000;
+            color: $text-secondary;
             font-weight: 400;
 
             @include respond-below(1100px) {
@@ -263,7 +269,7 @@
             &::placeholder {
                 font-family: inherit;
                 font-size: 1.25rem;
-                color: #686868;
+                color: $text-grey;
 
                 @include respond-below(1100px) {
                     font-size: 1rem;
@@ -271,7 +277,7 @@
             }
 
             &[type="date"]:invalid::-webkit-datetime-edit {
-                color: #686868;
+                color: $text-grey;
             }
         }
     }
