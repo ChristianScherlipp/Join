@@ -12,20 +12,6 @@
 }
 
 .signup-card {
-    // max-width: 598px;
-    // width: 100%;
-    // margin: 0 auto;
-    // padding: 40px 64px;
-
-    // display: flex;
-    // flex-direction: column;
-    // gap: 28px;
-
-    // background: $background-primary;
-    // border: 1px solid $card-border;
-    // border-radius: 30px;
-    // box-shadow: $auth-card-shadow;
-
     display: flex;
     flex-direction: column;
 
@@ -61,15 +47,15 @@
         margin: 0;
         color: $text-secondary;
         text-align: center;
-        font-size: 61px;
+        font-size: 3.8125rem;
         line-height: 1.2;
 
         &::after {
             content: '';
             display: block;
-            width: 94px;
-            height: 2px;
-            margin: 10px auto 0;
+            width: 5.875rem;
+            height: 0,125rem;
+            margin: 0.625rem auto 0;
             background: $second-tow;
         }
     }
@@ -86,8 +72,8 @@
         display: block;
         width: 100%;
         min-width: 0;
-        height: 48px;
-        padding: 0 48px 0 12px;
+        height: 3rem;
+        padding: 0 3rem 0 0.75rem;
 
         border: 1px solid $search-border;
         border-radius: 0.625rem;
@@ -112,10 +98,10 @@
 
     .input-icon {
         position: absolute;
-        top: 24px;
-        right: 16px;
-        width: 24px;
-        height: 24px;
+        top: 1.5rem;
+        right: 1rem;
+        width: 1.5rem;
+        height: 1.5rem;
         transform: translateY(-50%);
         pointer-events: none;
     }
@@ -123,24 +109,24 @@
 
 .password-toggle {
     position: absolute;
-    top: 20px;
-    right: 12px;
+    top: 1.25rem;
+    right: 0.75rem;
     transform: translateY(-50%);
 
     display: grid;
     place-items: center;
-    width: 32px;
-    height: 32px;
+    width: 2rem;
+    height: 2rem;
     padding: 0;
 
     border: none;
-    border-radius: 4px;
+    border-radius: 0.25rem;
     background: transparent;
     cursor: pointer;
 
     img {
-        width: 24px;
-        height: 24px;
+        width: 1.5rem;
+        height: 1.5rem;
         position: absolute;
         top: 10px;
         right: 4px;
@@ -176,8 +162,8 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    margin: 8px 0 0;
+    gap: 0.375rem;
+    margin: 0.5rem 0 0;
 
     color: $text-grey;
     font-size: 16px;
@@ -186,8 +172,8 @@
         appearance: none;
         -webkit-appearance: none;
         flex-shrink: 0;
-        width: 20px;
-        height: 20px;
+        width: 1.25rem;
+        height: 1.25rem;
         margin: 0;
 
         background-color: $checkbox-color;
@@ -246,13 +232,13 @@ app-button-primary {
     .signup-card {
         width: 100%;
         min-height: 0;
-        padding: 24px fluid(16, 24);
-        gap: 20px;
-        border-radius: 24px;
+        padding: 1.5rem fluid(16, 24);
+        gap: 1.25rem;
+        border-radius: 1.5rem;
 
         header {
-            min-height: 58px;
-            padding: 0 36px;
+            min-height: 3.625rem;
+            padding: 0 2.25rem;
 
             app-button-back {
                 left: 12px;
@@ -260,30 +246,30 @@ app-button-primary {
         }
 
         h1 {
-            font-size: 47px;
+            font-size: 2.9375rem;
 
             &::after {
-                width: 72px;
+                width: 4.5rem;
                 margin-top: 10px;
             }
         }
     }
 
     .input-row input {
-        font-size: 16px;
+        font-size: 1rem;
     }
 
     .privacy-row {
         margin-top: 16px;
-        gap: 4px;
+        gap: 0.25rem;
 
         input[type='checkbox'] {
-            width: 18px;
-            height: 18px;
+            width: 1.125rem;
+            height: 1.125rem;
         }
     }
 
     .button-sing-up {
-        font-size: 16px;
+        font-size: 1rem;
     }
 }
