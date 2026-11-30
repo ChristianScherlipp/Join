@@ -47,7 +47,7 @@
     flex-shrink: 0;
     width: 3px;
     height: 3.6875rem;
-    background-color: $hover-secondary;
+    background-color: $second-tow;
 
     @include respond-below(1100px) {
         order: 1;
@@ -144,7 +144,7 @@
     display: block;
     font-size: 4rem;
     font-weight: 700;
-    color: $hover-primary;
+    color: $greeting-name;
 
     @include respond-below(1330px) {
         font-size: 3rem;
@@ -182,10 +182,11 @@
     height: 10.5rem;
     border-radius: 1.875rem;
     background-color: $background-primary;
-    box-shadow: 0 0 0.25rem 0 rgba(0, 0, 0, 0.4);
+    border: 1px solid $card-border;
+    box-shadow: $tile-shadow;
     color: inherit;
     text-decoration: none;
-    transition: background-color 150ms ease, color 150ms ease;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
 
     @include respond-below(1100px) {
         height: fluid(112, 168);
@@ -218,7 +219,8 @@
     width: 4.3125rem;
     height: 4.3125rem;
     border-radius: 50%;
-    background-color: $background-secondary;
+    background-color: $tile-icon-bg;
+    box-shadow: $tile-icon-glow;
 
     &::after {
         content: '';
@@ -227,7 +229,7 @@
         margin: auto;
         width: 1.75rem;
         height: 1.75rem;
-        background-color: $background-primary;
+        background-color: $tile-contrast;
         -webkit-mask: var(--icon) center / contain no-repeat;
         mask: var(--icon) center / contain no-repeat;
     }
@@ -254,6 +256,11 @@
         width: 54%;
         height: 43%;
     }
+}
+
+.summary__icon--todo,
+.summary__icon--done {
+    box-shadow: $tile-icon-glow-strong;
 }
 
 .summary__icon--urgent {
@@ -335,7 +342,7 @@
     width: 2px;
     height: 6.375rem;
     margin: 0 2.6875rem;
-    background-color: $border-color;
+    background-color: $tile-divider;
 
     @include respond-below(1100px) {
         margin: 0 fluid(8, 43);
@@ -430,26 +437,29 @@
 }
 
 .summary__card:hover {
-    background-color: $background-secondary;
-    color: $background-primary;
+    background-color: $tile-hover-bg;
+    border-color: $tile-hover-border;
+    box-shadow: $tile-hover-shadow;
+    transform: $tile-hover-transform;
+    color: $tile-contrast;
 }
 
 .summary__card:hover .summary__icon--todo,
 .summary__card:hover .summary__icon--done {
-    background-color: $background-primary;
+    background-color: $tile-contrast;
 }
 
 .summary__card:hover .summary__icon--todo::after,
 .summary__card:hover .summary__icon--done::after {
-    background-color: $background-secondary;
+    background-color: $tile-icon-bg;
 }
 
 .summary__card:hover .summary__card-divider {
-    background-color: $background-primary;
+    background-color: $tile-contrast;
 }
 .summary--intro .summary__head,
 .summary--intro .summary__grid {
     @include respond-below(1100px) {
         animation: summary-show 600ms ease-out 2s both;
     }
-}
+}

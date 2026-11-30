@@ -5,7 +5,8 @@
 .nav-bar {
   width: 14.5rem;
   height: 100vh;
-  background-color: $background-secondary;
+  background: $nav-bg;
+  border-right: 1px solid $nav-border;
   display: flex;
   flex-direction: column;
 
@@ -51,7 +52,8 @@
   text-decoration: none;
 
   &:hover {
-    background-color: $hover-primary;
+    background-color: $nav-hover-bg;
+    color: $nav-hover-text;
     cursor: pointer;
   }
 
@@ -61,7 +63,8 @@
   }
 
   &.router-link-active {
-    background-color: $btn-after;
+    background: $nav-active;
+    box-shadow: $active-bar;
   }
 }
 
@@ -88,7 +91,8 @@
   color: inherit;
 
   &:hover {
-    background-color: $hover-primary;
+    background-color: $nav-hover-bg;
+    color: $nav-hover-text;
     cursor: pointer;
   }
 
@@ -110,6 +114,8 @@
     box-sizing: border-box;
     flex-direction: row;
     z-index: 10;
+    border-right: none;
+    border-top: 1px solid $nav-border;
   }
 }
 
@@ -166,6 +172,7 @@
 
     &.router-link-active {
       border-radius: 20px;
+      box-shadow: none;
     }
 
     span {

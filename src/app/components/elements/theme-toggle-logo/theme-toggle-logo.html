@@ -1,0 +1,4 @@
+<img class="theme-logo__image" [src]="logoSrc()" [alt]="alt()" />
+
+<!-- Invisible button placed exactly over the blue square of the logo. -->
+<button class="theme-logo__toggle" type="button" [attr.aria-label]="toggleLabel()" (click)="toggleTheme()"></button>

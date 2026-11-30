@@ -1,12 +1,10 @@
 @use 'abstract/variables' as *;
 @use 'abstract/mixins' as *;
 
-$background-login: #f6f7f8;
-
 :host {
     display: block;
     min-height: 100dvh;
-    background-color: $background-login;
+    background-color: $background-main;
 }
 
 .login-page {
@@ -62,6 +60,13 @@ $background-login: #f6f7f8;
         border-radius: 0.5rem;
         font-size: 1rem;
         font-weight: 700;
+        box-shadow: $auth-btn-shadow;
+        transition: background-color 150ms ease, box-shadow 150ms ease;
+
+        &:hover:not(:disabled) {
+            background-color: $auth-btn-hover-bg;
+            box-shadow: $auth-btn-hover-shadow;
+        }
     }
 
     &__login {
@@ -87,7 +92,7 @@ $background-login: #f6f7f8;
         text-decoration: none;
 
         &:hover {
-            color: $hover-secondary;
+            color: $second-tow;
         }
     }
 
@@ -189,7 +194,7 @@ $background-login: #f6f7f8;
     }
 
     100% {
-        background-color: #f6f7f8;
+        background-color: $background-main;
     }
 }
 
@@ -220,7 +225,7 @@ $background-login: #f6f7f8;
 @media (max-width: 1100px) and (prefers-reduced-motion: reduce) {
     .login-page.play-intro {
         animation: none;
-        background-color: #f6f7f8;
+        background-color: $background-main;
 
         .login-page__logo {
             animation: none;

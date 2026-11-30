@@ -43,18 +43,20 @@ button {
   padding: 14px;
   border: none;
   border-radius: 10px;
-  background: $background-secondary;
-  color: $background-primary;
+  background: $accent;
+  color: $accent-contrast;
   font-weight: 700;
 
   &:hover {
     background: $second-one;
   }
 
-  img {
+  &__icon {
     width: 24px;
     height: 24px;
-    filter: brightness(0) invert(1);
+    background-color: currentColor;
+    -webkit-mask: url('/assets/icons/person_add.svg') center / contain no-repeat;
+    mask: url('/assets/icons/person_add.svg') center / contain no-repeat;
   }
 }
 
@@ -97,12 +99,13 @@ ul {
   box-sizing: border-box;
 
   &:hover {
-    background: #f1f2f3;
+    background: $hover-list;
   }
 
   &.selected {
-    background: $background-secondary;
-    color: $background-primary;
+    background: $list-selected-bg;
+    box-shadow: $active-bar;
+    color: $text-on-color;
 
     .email {
       color: #80d8ff;
@@ -177,14 +180,17 @@ app-initial-icon {
     padding: 0;
     border: none;
     border-radius: 50%;
-    background: #2a3647;
+    background: $accent;
+    color: $accent-contrast;
     box-shadow: 0 4px 8px rgb(0 0 0 / 20%);
     cursor: pointer;
 
-    img {
+    &__icon {
       width: 28px;
       height: 28px;
-      filter: brightness(0) invert(1);
+      background-color: currentColor;
+      -webkit-mask: url('/assets/icons/person_add.svg') center / contain no-repeat;
+      mask: url('/assets/icons/person_add.svg') center / contain no-repeat;
     }
   }
 }

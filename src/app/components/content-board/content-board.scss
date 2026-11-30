@@ -9,7 +9,7 @@ $board-max-width: 4 * $column-width + 3 * $column-gap;
     height: calc(100vh - 6rem);
     overflow: hidden;
     padding: 4.96rem 4rem 4.96rem 4rem;
-    background-color: #f6f7f8;
+    background-color: $background-main;
     display: flex;
     flex-direction: column;
 
@@ -53,7 +53,7 @@ $board-max-width: 4 * $column-width + 3 * $column-gap;
     width: 1.5rem;
     height: 1.5rem;
     padding: 0;
-    border: 2px solid $background-secondary;
+    border: 2px solid $text-darkblue;
     border-radius: 0.5rem;
     background: none;
     cursor: pointer;
@@ -69,7 +69,7 @@ $board-max-width: 4 * $column-width + 3 * $column-gap;
 .board__plus-icon {
     width: 0.75rem;
     height: 0.75rem;
-    background-color: $background-secondary;
+    background-color: $text-darkblue;
     -webkit-mask: url('../../../../public/assets/icons/plus-dark.svg') center / contain no-repeat;
     mask: url('../../../../public/assets/icons/plus-dark.svg') center / contain no-repeat;
     transition: background-color 100ms ease;
@@ -82,12 +82,12 @@ $board-max-width: 4 * $column-width + 3 * $column-gap;
 
 .board__plus:hover {
     transform: scale(1.1);
-    border-color: $hover-primary;
-    box-shadow: 0 0 0 0.5px $hover-primary;
+    border-color: $accent-hover;
+    box-shadow: 0 0 0 0.5px $accent-hover;
 }
 
 .board__plus:hover .board__plus-icon {
-    background-color: $hover-primary;
+    background-color: $accent-hover;
 }
 
 .board__add-mobile {
@@ -100,7 +100,7 @@ $board-max-width: 4 * $column-width + 3 * $column-gap;
     padding: 0;
     border: none;
     border-radius: 0.5rem;
-    background-color: $background-secondary;
+    background-color: $accent;
     cursor: pointer;
 
     @include respond-below(700px) {
@@ -111,7 +111,7 @@ $board-max-width: 4 * $column-width + 3 * $column-gap;
 .board__add-mobile-icon {
     width: 1rem;
     height: 1rem;
-    background-color: $background-primary;
+    background-color: $accent-contrast;
     -webkit-mask: url('../../../../public/assets/icons/plus-dark.svg') center / contain no-repeat;
     mask: url('../../../../public/assets/icons/plus-dark.svg') center / contain no-repeat;
 }
@@ -212,7 +212,7 @@ $board-max-width: 4 * $column-width + 3 * $column-gap;
 
         @supports not selector(::-webkit-scrollbar) {
         scrollbar-width: thin;
-        scrollbar-color: #c4c4c4 transparent;
+        scrollbar-color: $scrollbar-thumb transparent;
     }
 
         &::-webkit-scrollbar {
@@ -224,7 +224,7 @@ $board-max-width: 4 * $column-width + 3 * $column-gap;
     }
 
     &::-webkit-scrollbar-thumb {
-        background-color: #c4c4c4;
+        background-color: $scrollbar-thumb;
         border-radius: 1rem;
     }
 

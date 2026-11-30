@@ -1,7 +1,6 @@
 @use 'abstract/variables' as *;
 @use 'abstract/mixins' as *;
 
-$icon-filter: brightness(0) saturate(100%) invert(19%) sepia(8%) saturate(2082%) hue-rotate(175deg) brightness(89%) contrast(91%);
 
 .subtask {
     display: flex;
@@ -29,11 +28,11 @@ $icon-filter: brightness(0) saturate(100%) invert(19%) sepia(8%) saturate(2082%)
         height: 3rem;
         padding: 0 1rem;
         border-radius: 0.625rem;
-        background: $background-primary;
-        box-shadow: 0 0 4px rgb(0 0 0 / 25%);
+        background: $field-bg;
+        box-shadow: $field-shadow;
 
         &:focus-within {
-            border: 1px solid $hover-primary;
+            border: 1px solid $accent-hover;
         }
     }
 
@@ -46,6 +45,10 @@ $icon-filter: brightness(0) saturate(100%) invert(19%) sepia(8%) saturate(2082%)
         color: $text-secondary;
         font-family: inherit;
         font-size: fluid(16, 20);
+
+        &::placeholder {
+            color: $text-grey;
+        }
     }
 
     &__field-actions,
@@ -71,7 +74,7 @@ $icon-filter: brightness(0) saturate(100%) invert(19%) sepia(8%) saturate(2082%)
     &__icon {
         width: 1.5rem;
         height: 1.5rem;
-        filter: $icon-filter;
+        filter: $icon-tint;
 
         &--small {
             width: 0.875rem;
@@ -94,7 +97,7 @@ $icon-filter: brightness(0) saturate(100%) invert(19%) sepia(8%) saturate(2082%)
 
         @supports not selector(::-webkit-scrollbar) {
             scrollbar-width: thin;
-            scrollbar-color: #c4c4c4 transparent;
+            scrollbar-color: $scrollbar-thumb transparent;
         }
 
         &::-webkit-scrollbar {
@@ -106,7 +109,7 @@ $icon-filter: brightness(0) saturate(100%) invert(19%) sepia(8%) saturate(2082%)
         }
     
         &::-webkit-scrollbar-thumb {
-            background-color: #c4c4c4;
+            background-color: $scrollbar-thumb;
             border-radius: 1rem;
         }
     
@@ -135,7 +138,7 @@ $icon-filter: brightness(0) saturate(100%) invert(19%) sepia(8%) saturate(2082%)
         }
 
         &--editing {
-            border-bottom: 1px solid $hover-primary;
+            border-bottom: 1px solid $accent-hover;
             background: $background-primary;
         }
     }

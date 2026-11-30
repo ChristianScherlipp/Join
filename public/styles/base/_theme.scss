@@ -1,0 +1,208 @@
+/**
+  * Theme colors as CSS custom properties.
+  * Light is the default, dark is active when <html data-theme="dark">.
+  * Only colors that change between the themes live here.
+  */
+:root {
+    color-scheme: light;
+
+    --text-primary: #e7e7e7;
+    --text-secondary: #000000;
+    --text-blue: #42526e;
+    --text-grey: #686868;
+    --text-darkblue: #2a3647;
+
+    --background-primary: #ffffff;
+    --background-secondary: #2a3647;
+    --background-third: #ffe8e8;
+    --background-grey: #e7e7e7;
+    --background-main: #f6f7f8;
+
+    --second-one: #007fae;
+    --second-tow: #29abe2;
+    --border-color: #d1d1d1;
+    --border-input: #686868;
+    --search-border: #a8a8a8;
+    --search-border-hover: #e7e7e7;
+    --hover-primary: #124658;
+    --hover-list: #f1f2f3;
+    --btn-after: #091931;
+
+    --progress-track: #f4f4f4;
+    --progress-fill: #4589ff;
+
+    --accent: #2a3647;
+    --accent-hover: #124658;
+    --accent-active: #091931;
+    --accent-contrast: #ffffff;
+    --error: #e60026;
+    --link: #164b65;
+    --card-border: transparent;
+    --card-shadow: 0 0 14px 3px #0000000a;
+
+    --page-bg: #ffffff;
+    --nav-border: transparent;
+    --nav-active: #091931;
+    --icon-invert: none;
+
+    --tile-shadow: 0 0 0.25rem 0 #00000066;
+    --tile-icon-bg: #2a3647;
+    --tile-icon-glow: none;
+    --tile-divider: #d1d1d1;
+    --tile-hover-bg: #2a3647;
+    --tile-hover-border: transparent;
+    --tile-hover-shadow: 0 0 0.25rem 0 #00000066;
+
+    --scrollbar-thumb: #c4c4c4;
+
+    --field-bg: #ffffff;
+    --field-border: #e5e5e5;
+    --placeholder: #737373;
+    --icon-tint: brightness(0) saturate(100%) invert(19%) sepia(8%) saturate(2082%) hue-rotate(175deg) brightness(89%) contrast(91%);
+    --field-shadow: 0 0 4px #00000040;
+
+    --nav-hover-bg: #124658;
+    --nav-hover-text: #ffffff;
+    --active-bar: none;
+    --btn-hover: #124658;
+    --btn-add-hover-bg: #29abe2;
+    --btn-hover-shadow: 0 4px 4px #00000040;
+    --avatar-hover-bg: #e7e7e7;
+    --card-hover-shadow: 0 0 0.625rem 0.1875rem #00000014;
+    --tile-hover-transform: none;
+    --list-selected-bg: #2a3647;
+    --close-hover-bg: #00000014;
+    --back-hover-bg: #e3e7ec;
+
+    --field-focus: #124658;
+    --signup-field-focus: #29abe2;
+    --auth-field-shadow: none;
+    --auth-field-focus-shadow: none;
+    --auth-btn-shadow: none;
+    --auth-btn-hover-bg: #124658;
+    --auth-btn-hover-shadow: 0 4px 4px #00000040;
+    --back-icon-filter: none;
+    --auth-card-shadow: 0 0 14px 3px #0000000a;
+    --checkbox-color: #2a3647;
+    --avatar-shadow: none;
+    --avatar-hover-shadow: none;
+    --tile-icon-glow-strong: none;
+    --nav-bg: #2a3647;
+    --dropdown-border: transparent;
+    --dropdown-shadow: 0 0 4px #00000040;
+    --search-icon: #124658;
+    --search-icon-hover: #124658;
+    --greeting-name: #124658;
+    --dialog-side-text: #ffffff;
+    --contact-field-border: #2a3647;
+    --dialog-side-bg: #2a3647;
+    --list-box-shadow: 0 0 4px rgb(0 0 0 / 30%);
+    --dialog-divider: transparent;
+    --card-hover-bg: #ffffff;
+    --dialog-shadow: 0 0 4px #00000066;
+    --contact-text: #2a3647;
+    --contact-icon-filter: none;
+    --contact-action-hover: #2a3647;
+}
+
+[data-theme='dark'] {
+    color-scheme: dark;
+
+    --text-primary: #e7e7e7;
+    --text-secondary: #ffffff;
+    --text-blue: #8fa3c7;
+    --text-grey: #8a93b0;
+    --text-darkblue: #e7e7e7;
+
+    --background-primary: #0d1224;
+    --background-secondary: #0b0f1f;
+    --background-third: #3a1a24;
+    --background-grey: #1c2238;
+    --background-main: #07080f;
+
+    --second-one: #00b8d4;
+    --second-tow: #00e5ff;
+    --border-color: #2a3050;
+    --border-input: #3a4270;
+    --search-border: #3a4270;
+    --search-border-hover: #e040fb;
+    --hover-primary: #1a2a4a;
+    --hover-list: #1c2238;
+    --btn-after: #2a1640;
+
+    --progress-track: #1c2238;
+    --progress-fill: #00e5ff;
+
+    --accent: #00e5ff;
+    --accent-hover: #5ff0ff;
+    --accent-active: #00b8d4;
+    --accent-contrast: #05070f;
+    --error: #ff5c7a;
+    --link: #00e5ff;
+    --card-border: #00e5ff59;
+    --card-shadow: 0 0 24px #00e5ff1f;
+
+    --page-bg: #07080f;
+    --nav-border: #00e5ff26;
+    --nav-active: linear-gradient(90deg, #9327ff59, transparent);
+    --icon-invert: brightness(0) invert(85%);
+
+    --tile-shadow: 0 0 24px #00e5ff1f;
+    --tile-icon-bg: #1c2a3a;
+    --tile-icon-glow: 0 0 12px #00e5ff40;
+    --tile-divider: #00e5ff80;
+    --tile-hover-bg: #26103a;
+    --tile-hover-border: #e040fb;
+    --tile-hover-shadow: 0 0 10px #e040fb, 0 0 36px #e040fbb3;
+
+    --scrollbar-thumb: #00e5ff73;
+
+    --field-bg: #05070f;
+    --field-border: #3a4270;
+    --placeholder: #5c6590;
+    --icon-tint: brightness(0) invert(85%);
+    --field-shadow: 0 0 0 1px #3a4270;
+
+    --nav-hover-bg: #161a33;
+    --nav-hover-text: #00e5ff;
+    --active-bar: inset 3px 0 0 #e040fb;
+    --btn-hover: #e040fb;
+    --btn-add-hover-bg: #e040fb;
+    --btn-hover-shadow: 0 0 18px #e040fb99;
+    --avatar-hover-bg: #00e5ff24;
+    --card-hover-shadow: 0 0 0 1px #e040fb, 0 0 10px #e040fb, 0 0 32px #e040fbb3;
+    --tile-hover-transform: scale(1.03);
+    --list-selected-bg: #e040fb2e;
+    --close-hover-bg: #00e5ff2e;
+    --back-hover-bg: #00e5ff2e;
+
+    --field-focus: #00f0ff;
+    --signup-field-focus: #00f0ff;
+    --auth-field-shadow: 0 0 10px #00f0ff40;
+    --auth-field-focus-shadow: 0 0 16px #00f0ff99;
+    --auth-btn-shadow: 0 0 18px #00f0ff99;
+    --auth-btn-hover-bg: #ff2bd6;
+    --auth-btn-hover-shadow: 0 0 10px #ff2bd6, 0 0 28px #ff2bd6b3;
+    --back-icon-filter: brightness(0) invert(1) drop-shadow(0 0 4px #00f0ff) drop-shadow(0 0 10px #00f0ff);
+    --auth-card-shadow: 0 0 40px #00f0ff4d, 0 0 12px #00f0ff26;
+    --checkbox-color: #00f0ff;
+    --avatar-shadow: 0 0 12px #00f0ff80;
+    --avatar-hover-shadow: 0 0 6px #00f0ff, 0 0 22px #00f0ffcc;
+    --tile-icon-glow-strong: 0 0 6px #00f0ff80, 0 0 20px #00f0ffa6;
+    --nav-bg: linear-gradient(180deg, #090b18, #0d0a22);
+    --dropdown-border: #00f0ff40;
+    --dropdown-shadow: 0 6px 18px #00f0ff33, 0 0 6px #00f0ff26;
+    --search-icon: #d9d9d9;
+    --search-icon-hover: #e040fb;
+    --greeting-name: #00f0ff;
+    --dialog-side-text: #ffffff;
+    --contact-field-border: #3a4270;
+    --dialog-side-bg: linear-gradient(135deg, #090b18, #0d0a22);
+    --list-box-shadow: 0 0 6px rgb(231 231 231 / 60%);
+    --dialog-divider: #00e5ff;
+    --card-hover-bg: #26103a;
+    --dialog-shadow: 0 0 40px #00f0ff4d, 0 0 12px #00f0ff26;
+    --contact-text: #ffffff;
+    --contact-icon-filter: brightness(0) invert(1);
+    --contact-action-hover: #00f0ff;
+}

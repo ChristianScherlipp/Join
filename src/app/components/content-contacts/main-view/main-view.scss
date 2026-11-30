@@ -103,7 +103,7 @@ a {
 }
 
 .phone {
-  color: $background-secondary;
+  color: $contact-text;
 }
 
 .contact-icon {
@@ -162,7 +162,7 @@ a {
 .button-edit-and-delete {
   border: none;
   background-color: transparent;
-  color: $background-secondary;
+  color: $contact-text;
   font-size: 1rem;
   font-weight: 400;
   gap: 1rem;
@@ -174,10 +174,35 @@ a {
   justify-content: center;
   align-items: center;
 
+  transition: color 150ms ease;
+
   &:hover {
+    color: $contact-action-hover;
     font-weight: 700;
     cursor: pointer;
   }
+}
+
+/* Icon takes the text color of its button (currentColor), also on hover. */
+.action-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+
+  &--edit {
+    --icon: url('/assets/icons/edit.svg');
+  }
+
+  &--delete {
+    --icon: url('/assets/icons/delete.svg');
+  }
+}
+
+.mobile-actions menu img {
+  filter: $contact-icon-filter;
 }
 
 .mobile-actions {
@@ -267,7 +292,7 @@ a {
       padding: 8px;
       box-sizing: border-box;
       border-radius: 20px 20px 0;
-      background: #fff;
+      background: $background-primary;
       box-shadow: 0 3px 5px rgb(0 0 0 / 25%);
 
       summary {
@@ -305,7 +330,7 @@ a {
       border: none;
       border-radius: 8px;
       background: transparent;
-      color: #2a3647;
+      color: $text-darkblue;
       font: inherit;
       font-size: 14px;
       text-align: left;
@@ -317,7 +342,7 @@ a {
       }
 
       &:hover {
-        background: #f1f2f3;
+        background: $hover-list;
       }
 
       &:focus-visible {

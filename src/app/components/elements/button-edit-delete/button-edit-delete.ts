@@ -1,11 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
 
-const ICONS = {
-  edit: './assets/icons/edit.svg',
-  delete: './assets/icons/delete.svg',
-  save: './assets/icons/check.svg'
-};
-
 const LABELS = { edit: 'Edit', delete: 'Delete', save: 'Save' }
 
 /**
@@ -27,8 +21,6 @@ export class ButtonEditDelete {
     readonly needText = input(true);
 
     readonly actionClicked = output<void>();
-
-    readonly iconSrc = computed(() => ICONS[this.typeStr()]);
 
     readonly label = computed(() => LABELS[this.typeStr()]);
 

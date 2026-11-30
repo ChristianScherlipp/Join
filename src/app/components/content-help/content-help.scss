@@ -53,6 +53,10 @@ $page-max-width: 67.5rem;
   justify-content: space-between;
   align-items: center;
   margin-bottom: fluid(16, 32);
+
+  app-button-back ::ng-deep .btn-back__img {
+    filter: $back-icon-filter;
+  }
 }
 
 .steps {

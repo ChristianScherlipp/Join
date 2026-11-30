@@ -1,12 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Supabase } from '../../services/supabase';
+import { ThemeToggleLogo } from '../elements/theme-toggle-logo/theme-toggle-logo';
 
 /**
  * Navigation with links based on the current authentication state.
  */
 @Component({
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, ThemeToggleLogo],
   selector: 'app-nav-bar',
   styleUrl: './nav-bar.scss',
   templateUrl: './nav-bar.html',
