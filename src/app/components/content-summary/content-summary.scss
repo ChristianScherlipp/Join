@@ -87,10 +87,6 @@
     flex: 0 1 35rem;
     min-width: 0;
 
-    @include respond-below(1330px) {
-        gap: 1rem;
-    }
-
     @include respond-below(1100px) {
         gap: fluid(12, 28);
         flex: none;
@@ -359,10 +355,6 @@
     font-size: 1.3125rem;
     font-weight: 700;
 
-    @include respond-below(1330px) {
-        font-size: 1.125rem;
-    }
-
     @include respond-below(1100px) {
         font-size: clamp(1rem, 4vw, 1.3125rem);
     }
@@ -416,10 +408,6 @@
 .summary__priorities--many + .summary__card-divider {
     margin: 0 1.5rem;
 
-    @include respond-below(1390px) {
-        margin: 0 0.5rem;          // vorher 1rem
-    }
-
     @include respond-below(1100px) {
         margin: 0 fluid(8, 24);
     }
@@ -462,4 +450,4 @@
     @include respond-below(1100px) {
         animation: summary-show 600ms ease-out 2s both;
     }
-}
+}
