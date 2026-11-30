@@ -1,9 +1,7 @@
 import { Component, inject, signal, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { ContactService } from '../../../services/contact-service';
 import { FieldError } from '../../../services/field-error';
-import { IUser } from '../../../interfaces/iuser';
 import { Supabase } from '../../../services/supabase';
 import { ButtonPrimary } from '../../elements/button-primary/button-primary';
 import { ButtonBack } from '../../elements/button-back/button-back';
@@ -11,7 +9,6 @@ import { ToastSuccess } from '../../elements/toast-succsess/toast-succsess';
 
 /**
  * Sign up window. Validates the input, creates the user in the Supabase authentication
- * and adds the user to the contacts.
  * The back button leads to the login window.
  */
 @Component({
@@ -24,7 +21,6 @@ import { ToastSuccess } from '../../elements/toast-succsess/toast-succsess';
 export class Signup {
   private readonly supabase = inject(Supabase);
   private readonly router = inject(Router);
-  private readonly contactService = inject(ContactService);
   readonly passwordVisible = signal(false);
   readonly confirmPasswordVisible = signal(false);
 
@@ -63,9 +59,9 @@ export class Signup {
   }
 
   /**
-   * Creates the user in the authentication and adds the user to the contacts.
+   * Creates the user in the authentication.
    * 
-   * @returns {Promise<boolean>} true = both saved, false = failed.
+   * @returns {Promise<boolean>} true = saved, false = failed.
    */
   private async createAccount(): Promise<boolean> {
     const { error } = await this.supabase.signUp(this.cleanEmail(), this.form.password, this.form.name.trim());
@@ -73,11 +69,7 @@ export class Signup {
       this.errorMessage.set(error.message);
       return false;
     }
-    const saved = await this.contactService.addContact(this.contactData());
-    if (!saved) {
-      this.errorMessage.set(this.contactService.errorMessage());
-    }
-    return saved;
+    return true;
   }
 
   /**
@@ -89,15 +81,6 @@ export class Signup {
     await this.supabase.signOut();
     this.toast.show('You signed up succesfully');
     window.setTimeout(() => void this.router.navigateByUrl('/login'), 1500);
-  }
-
-  /**
-   * Builds the contact of the new user. A phone number does not exist yet.
-   * 
-   * @returns {Omit<IUser, 'id'>} The contact data.
-   */
-  private contactData(): Omit<IUser, 'id'> {
-    return { name: this.form.name.trim(), email: this.cleanEmail(), phone: null };
   }
 
   /**
