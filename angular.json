@@ -71,7 +71,7 @@
                 }
               ],
               "outputHashing": "all",
-              "baseHref": "/angular-projects/join/"
+              "baseHref": "/"
             },
             "development": {
               "optimization": false,
