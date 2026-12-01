@@ -1,5 +1,5 @@
 <button type="button" [attr.aria-label]="label()" [disabled]="isDisabled()" (click)="actionClicked.emit()">
-    <img [class.is-check]="typeStr() === 'save'" [src]="iconSrc()" alt="" />
+    <span class="btn-icon btn-icon--{{ typeStr() }}" aria-hidden="true"></span>
     @if (needText()) {
     <span>{{ label() }}</span>
     }

@@ -14,5 +14,9 @@
     [class.is-active]="isActive()"
 >
     <p class="btn-primary__p"><ng-content></ng-content></p>
+    @if (typeStr() === 'createTask' || typeStr() === 'addTask' || typeStr() === 'cancel') {
+    <span class="btn-primary__icon" aria-hidden="true"></span>
+    } @else {
     <img class="btn-primary__img" src="{{ btnSrc.get(typeStr()) }}" aria-hidden="true" />
+    }
 </button>

@@ -1,0 +1,77 @@
+<section class="summary" [class.summary--intro]="showIntro">
+    <header class="summary__head">
+        <h1 class="summary__title">Join 360</h1>
+        <span class="summary__divider"></span>
+        <p class="summary__subtitle">Key Metrics at a Glance</p>
+    </header>
+
+    <div class="summary__content">
+        <div class="summary__grid">
+            <a class="summary__card summary__card--half" routerLink="/board">
+                <span class="summary__icon summary__icon--todo"></span>
+                <div class="summary__count">
+                    <span class="summary__number">{{ todoCount() }}</span>
+                    <span class="summary__label">To-do</span>
+                </div>
+            </a>
+            <a class="summary__card summary__card--half" routerLink="/board">
+                <span class="summary__icon summary__icon--done"></span>
+                <div class="summary__count">
+                    <span class="summary__number">{{ doneCount() }}</span>
+                    <span class="summary__label">Done</span>
+                </div>
+            </a>
+            <a class="summary__card summary__card--wide" routerLink="/board">
+                @if (nextDeadline()) {
+                <div class="summary__priorities" [class.summary__priorities--many]="hasManyPriorities()">
+                    @for (item of deadlinePriorities(); track item.priority) {
+                    <div class="summary__priority">
+                        <span class="summary__icon summary__icon--{{ item.priority }}"></span>
+                        <div class="summary__count">
+                            <span class="summary__number">{{ item.count }}</span>
+                            <span class="summary__prio-label">{{ item.priority }}</span>
+                        </div>
+                    </div>
+                    }
+                </div>
+
+                <span class="summary__card-divider"></span>
+
+                <div class="summary__deadline">
+                    <span class="summary__date">
+                        <span class="summary__date-part">{{ nextDeadline() | date: 'MMMM d,' }}</span>{{ ' ' }}<span
+                            class="summary__date-part">{{ nextDeadline() | date: 'y' }}</span>
+                    </span>
+                    <span class="summary__deadline-label">
+                        {{ isOverdue() ? 'Overdue Deadline' : 'Upcoming Deadline' }}
+                    </span>
+                </div>
+                } @else {
+                <span class="summary__deadline-label">No upcoming deadline</span>
+                }
+            </a>
+            <a class="summary__card summary__card--third" routerLink="/board">
+                <span class="summary__number">{{ totalCount() }}</span>
+                <span class="summary__label">Tasks in Board</span>
+            </a>
+
+            <a class="summary__card summary__card--third" routerLink="/board">
+                <span class="summary__number">{{ progressCount() }}</span>
+                <span class="summary__label">Tasks in Progress</span>
+            </a>
+
+            <a class="summary__card summary__card--third" routerLink="/board">
+                <span class="summary__number">{{ awaitCount() }}</span>
+                <span class="summary__label">Awaiting Feedback</span>
+            </a>
+        </div>
+        <p class="summary__greeting">
+            @if (isGuest()) {
+            <span class="summary__greeting-text">{{ greeting }}!</span>
+            } @else {
+            <span class="summary__greeting-text">{{ greeting }},</span>
+            <span class="summary__name">{{ supabase.userName() }}</span>
+            }
+        </p>
+    </div>
+</section>

@@ -1,14 +1,17 @@
-$text-primary: #E7E7E7;
-$text-secondary: #000000;
-$text-blue: #42526e;
-$text-grey: #686868;
-$text-darkblue: #2a3647;
+// Theme-dependent colors point to CSS custom properties (see base/_theme.scss).
+$text-primary: var(--text-primary);
+$text-secondary: var(--text-secondary);
+$text-blue: var(--text-blue);
+$text-grey: var(--text-grey);
+$text-darkblue: var(--text-darkblue);
 
-$background-primary: #FFFFFF;
-$background-secondary: #2A3647;
-$background-third: #ffe8e8;
-$background-grey: #e7e7e7;
+$background-primary: var(--background-primary);
+$background-secondary: var(--background-secondary);
+$background-third: var(--background-third);
+$background-grey: var(--background-grey);
+$background-main: var(--background-main);
 
+// Fixed colors, identical in both themes.
 $label-user: #0038FF;
 $label-technical-task: #1FD7C1;
 
@@ -16,19 +19,100 @@ $priority-low: #7AE229;
 $priority-medium: #FFA800;
 $priority-high: #FF3D00;
 
-$second-one: #007fae;
-$second-tow: #29abe2;
-$border-color: #d1d1d1;
-$border-input: #686868; 
-$search-border: #a8a8a8;
-$search-border-hover: #e7e7e7;
-$hover-primary: #124658;
-$hover-secondary: #29ABE2;
-$hover-list: #f1f2f3;
+$second-one: var(--second-one);
+$second-tow: var(--second-tow);
+$border-color: var(--border-color);
+$border-input: var(--border-input);
+$search-border: var(--search-border);
+$search-border-hover: var(--search-border-hover);
+$hover-primary: var(--hover-primary);
+$hover-list: var(--hover-list);
 
-$btn-after:#091931;
+$btn-after: var(--btn-after);
 
-$progress-track: #f4f4f4;   
-$progress-fill: #4589ff   
+$progress-track: var(--progress-track);
+$progress-fill: var(--progress-fill);
 
-
+// Buttons, errors, links and cards.
+$accent: var(--accent);
+$accent-hover: var(--accent-hover);
+$accent-active: var(--accent-active);
+$accent-contrast: var(--accent-contrast);
+$error: var(--error);
+$link: var(--link);
+$card-border: var(--card-border);
+$card-shadow: var(--card-shadow);
+
+// Page, navigation and icons.
+$page-bg: var(--page-bg);
+$nav-border: var(--nav-border);
+$nav-active: var(--nav-active);
+$icon-invert: var(--icon-invert);
+
+// Summary tiles.
+$tile-shadow: var(--tile-shadow);
+$tile-icon-bg: var(--tile-icon-bg);
+$tile-icon-glow: var(--tile-icon-glow);
+$tile-divider: var(--tile-divider);
+$tile-hover-bg: var(--tile-hover-bg);
+$tile-hover-border: var(--tile-hover-border);
+$tile-hover-shadow: var(--tile-hover-shadow);
+$tile-contrast: #ffffff; // same in both themes, no CSS variable needed
+
+// Scrollbars.
+$scrollbar-thumb: var(--scrollbar-thumb);
+
+// Form fields and tinted icons.
+$field-bg: var(--field-bg);
+$field-border: var(--field-border);
+$placeholder: var(--placeholder);
+$icon-tint: var(--icon-tint);
+$field-shadow: var(--field-shadow);
+
+// Hover effects (navigation, buttons, cards, lists).
+$nav-hover-bg: var(--nav-hover-bg);
+$nav-hover-text: var(--nav-hover-text);
+$active-bar: var(--active-bar);
+$btn-hover: var(--btn-hover);
+$btn-add-hover-bg: var(--btn-add-hover-bg);
+$btn-hover-shadow: var(--btn-hover-shadow);
+$avatar-hover-bg: var(--avatar-hover-bg);
+$card-hover-shadow: var(--card-hover-shadow);
+$tile-hover-transform: var(--tile-hover-transform);
+$list-selected-bg: var(--list-selected-bg);
+$close-hover-bg: var(--close-hover-bg);
+$back-hover-bg: var(--back-hover-bg);
+
+// Login and signup (fields, buttons, back icon).
+$field-focus: var(--field-focus);
+$signup-field-focus: var(--signup-field-focus);
+$auth-field-shadow: var(--auth-field-shadow);
+$auth-field-focus-shadow: var(--auth-field-focus-shadow);
+$auth-btn-shadow: var(--auth-btn-shadow);
+$auth-btn-hover-bg: var(--auth-btn-hover-bg);
+$auth-btn-hover-shadow: var(--auth-btn-hover-shadow);
+$back-icon-filter: var(--back-icon-filter);
+$auth-card-shadow: var(--auth-card-shadow);
+$checkbox-color: var(--checkbox-color);
+$avatar-shadow: var(--avatar-shadow);
+$avatar-hover-shadow: var(--avatar-hover-shadow);
+$tile-icon-glow-strong: var(--tile-icon-glow-strong);
+$nav-bg: var(--nav-bg);
+$dropdown-border: var(--dropdown-border);
+$dropdown-shadow: var(--dropdown-shadow);
+$search-icon: var(--search-icon);
+$search-icon-hover: var(--search-icon-hover);
+$greeting-name: var(--greeting-name);
+$dialog-side-text: var(--dialog-side-text);
+$contact-field-border: var(--contact-field-border);
+$dialog-side-bg: var(--dialog-side-bg);
+$list-box-shadow: var(--list-box-shadow);
+$dialog-divider: var(--dialog-divider);
+$card-hover-bg: var(--card-hover-bg);
+$dialog-shadow: var(--dialog-shadow);
+$contact-text: var(--contact-text);
+$contact-icon-filter: var(--contact-icon-filter);
+$contact-action-hover: var(--contact-action-hover);
+
+// Text on colored surfaces (priority, selection), same in both themes.
+$text-on-color: #ffffff;

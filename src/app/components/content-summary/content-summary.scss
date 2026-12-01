@@ -1,0 +1,463 @@
+@use 'abstract/variables' as *;
+@use 'abstract/mixins' as *;
+
+.summary {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    min-height: calc(100vh - 6rem);
+    padding: 4.96rem 4rem;
+    background-color: $background-main;
+
+    @include respond-below(1330px) {
+        padding-right: 2rem;
+    }
+
+    @include respond-below(1100px) {
+        gap: 2.5rem;
+        padding-top: fluid(48, 79);
+        padding-left: fluid(16, 64);
+        padding-right: fluid(16, 64);
+        padding-bottom: calc(6.5rem + 1.5rem);
+    }
+}
+
+.summary__head {
+    display: flex;
+    align-items: center;
+    gap: 1.875rem;
+
+    @include respond-below(1100px) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}
+
+.summary__title {
+    margin: 0;
+    font-size: 3.8rem;
+
+    @include respond-below(1100px) {
+        font-size: fluid(47, 61);
+    }
+}
+
+.summary__divider {
+    flex-shrink: 0;
+    width: 3px;
+    height: 3.6875rem;
+    background-color: $second-tow;
+
+    @include respond-below(1100px) {
+        order: 1;
+        width: 5.625rem;
+        height: 3px;
+        margin-top: 0.5rem;
+    }
+}
+
+.summary__subtitle {
+    margin: 0;
+    font-size: 1.6875rem;
+
+    @include respond-below(1100px) {
+        font-size: fluid(20, 27);
+    }
+}
+
+.summary__content {
+    display: flex;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+
+    @include respond-below(1330px) {
+        gap: 2rem;
+    }
+
+    @include respond-below(1100px) {
+        display: block;
+    }
+}
+
+.summary__grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.75rem;
+    flex: 0 1 35rem;
+    min-width: 0;
+
+    @include respond-below(1100px) {
+        gap: fluid(12, 28);
+        flex: none;
+        width: 100%;
+        max-width: none;
+    }
+}
+
+.summary__greeting {
+    margin: 0;
+    flex: 1 1 0;
+    font-size: clamp(2rem, 3.3vw, 2.9375rem);
+    font-weight: 500;
+
+    @include respond-below(1330px) {
+        font-size: 2rem;
+    }
+
+    @include respond-below(1100px) {
+        display: none;
+    }
+}
+
+.summary--intro .summary__greeting {
+    @include respond-below(1100px) {
+        position: fixed;
+        inset: 6rem 0 6.5rem 0;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 0 1rem;
+        background-color: $background-main;
+        font-size: fluid(40, 61);
+        text-align: center;
+        animation: greeting-hide 600ms ease-out 2s forwards;
+    }
+}
+
+.summary__greeting-text {
+    display: block;
+    white-space: nowrap;
+    color: $text-darkblue;
+
+    @include respond-below(1100px) {
+        white-space: normal;
+    }
+}
+
+.summary__name {
+    display: block;
+    font-size: 4rem;
+    font-weight: 700;
+    color: $greeting-name;
+
+    @include respond-below(1330px) {
+        font-size: 3rem;
+    }
+
+    @include respond-below(1100px) {
+        font-size: fluid(47, 64);
+    }
+}
+
+@keyframes greeting-hide {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+@keyframes summary-show {
+    from {
+        opacity: 0;
+        translate: 0 1rem;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+.summary__card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.125rem;
+    height: 10.5rem;
+    border-radius: 1.875rem;
+    background-color: $background-primary;
+    border: 1px solid $card-border;
+    box-shadow: $tile-shadow;
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+
+    @include respond-below(1100px) {
+        height: fluid(112, 168);
+    }
+}
+
+.summary__card--half {
+    grid-column: span 3;
+}
+
+.summary__card--wide {
+    grid-column: span 6;
+    padding: 0 1.5rem;
+
+    @include respond-below(1100px) {
+        padding: 0 fluid(8, 24);
+    }
+}
+
+.summary__card--third {
+    grid-column: span 2;
+    flex-direction: column;
+    gap: 0;
+    text-align: center;
+}
+
+.summary__icon {
+    position: relative;
+    flex-shrink: 0;
+    width: 4.3125rem;
+    height: 4.3125rem;
+    border-radius: 50%;
+    background-color: $tile-icon-bg;
+    box-shadow: $tile-icon-glow;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 1.75rem;
+        height: 1.75rem;
+        background-color: $tile-contrast;
+        -webkit-mask: var(--icon) center / contain no-repeat;
+        mask: var(--icon) center / contain no-repeat;
+    }
+
+    @include respond-below(1100px) {
+        width: fluid(40, 69);
+        height: fluid(40, 69);
+    }
+}
+
+.summary__icon--todo {
+    --icon: url('../../../../public/assets/icons/edit.svg');
+
+    &::after {
+        width: 46%;
+        height: 46%;
+    }
+}
+
+.summary__icon--done {
+    --icon: url('../../../../public/assets/icons/summary-done.svg');
+
+    &::after {
+        width: 54%;
+        height: 43%;
+    }
+}
+
+.summary__icon--todo,
+.summary__icon--done {
+    box-shadow: $tile-icon-glow-strong;
+}
+
+.summary__icon--urgent {
+    background-color: $priority-high;
+    --icon: url('../../../../public/assets/icons/prio-urgent.svg');
+
+    &::after {
+        width: 49%;
+        height: 49%;
+    }
+}
+
+.summary__icon--medium {
+    background-color: $priority-medium;
+    --icon: url('../../../../public/assets/icons/prio-medium.svg');
+
+    &::after {
+        width: 49%;
+        height: 49%;
+    }
+}
+
+.summary__icon--low {
+    background-color: $priority-low;
+    --icon: url('../../../../public/assets/icons/prio-low.svg');
+
+    &::after {
+        width: 49%;
+        height: 49%;
+    }
+}
+
+.summary__count {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.summary__number {
+    font-size: 4rem;
+    font-weight: 600;
+    line-height: 1.2;
+
+    @include respond-below(1100px) {
+        font-size: fluid(40, 64);
+    }
+}
+
+.summary__label {
+    font-size: 1.25rem;
+    color: $text-darkblue;
+
+    @include respond-below(1100px) {
+        font-size: fluid(16, 20);
+    }
+}
+
+.summary__card--third .summary__label {
+    max-width: 6rem;
+}
+
+.summary__priorities {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.summary__priority {
+    display: flex;
+    align-items: center;
+    gap: 1.125rem;
+}
+
+.summary__prio-label {
+    font-size: 1rem;
+    text-transform: capitalize;
+    color: $text-darkblue;
+}
+
+.summary__card-divider {
+    flex-shrink: 0;
+    width: 2px;
+    height: 6.375rem;
+    margin: 0 2.6875rem;
+    background-color: $tile-divider;
+
+    @include respond-below(1100px) {
+        margin: 0 fluid(8, 43);
+    }
+}
+
+.summary__deadline {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.summary__date {
+    font-size: 1.3125rem;
+    font-weight: 700;
+
+    @include respond-below(1100px) {
+        font-size: clamp(1rem, 4vw, 1.3125rem);
+    }
+}
+
+.summary__date-part {
+    white-space: nowrap;
+    color: $text-darkblue;
+}
+
+.summary__deadline-label {
+    font-size: 1rem;
+}
+
+.summary__priorities--many {
+    flex: 1;
+    justify-content: space-evenly;
+    gap: 1rem;
+
+    @include respond-below(1100px) {
+        gap: fluid(4, 16);
+    }
+}
+
+.summary__priorities--many .summary__priority {
+    flex-direction: column-reverse;
+    gap: 0.5rem;
+}
+
+.summary__priorities--many .summary__prio-label {
+    display: none;
+}
+
+.summary__priorities--many .summary__icon {
+    width: 2.875rem;
+    height: 2.875rem;
+
+    @include respond-below(1100px) {
+        width: fluid(28, 46);
+        height: fluid(28, 46);
+    }
+}
+
+.summary__priorities--many .summary__number {
+    font-size: 3rem;
+
+    @include respond-below(1100px) {
+        font-size: fluid(28, 48);
+    }
+}
+
+.summary__priorities--many + .summary__card-divider {
+    margin: 0 1.5rem;
+
+    @include respond-below(1100px) {
+        margin: 0 fluid(8, 24);
+    }
+}
+
+.summary__priorities--many~.summary__deadline {
+    flex: 1;
+    align-items: center;
+    text-align: center;
+
+    @include respond-below(500px) {
+        align-items: flex-start;
+        text-align: left;
+    }
+}
+
+.summary__card:hover {
+    background-color: $tile-hover-bg;
+    border-color: $tile-hover-border;
+    box-shadow: $tile-hover-shadow;
+    transform: $tile-hover-transform;
+    color: $tile-contrast;
+}
+
+.summary__card:hover .summary__icon--todo,
+.summary__card:hover .summary__icon--done {
+    background-color: $tile-contrast;
+}
+
+.summary__card:hover .summary__label,
+.summary__card:hover .summary__date-part,
+.summary__card:hover .summary__prio-label{
+    color: $tile-contrast;
+}
+
+.summary__card:hover .summary__icon--todo::after,
+.summary__card:hover .summary__icon--done::after {
+    background-color: $tile-icon-bg;
+}
+
+.summary__card:hover .summary__card-divider {
+    background-color: $tile-contrast;
+}
+.summary--intro .summary__head,
+.summary--intro .summary__grid {
+    @include respond-below(1100px) {
+        animation: summary-show 600ms ease-out 2s both;
+    }
+}

@@ -1,0 +1,34 @@
+@use 'abstract/variables' as *;
+
+:host {
+    position: relative;
+    display: block;
+}
+
+.theme-logo__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Position of the blue square inside the logo (SVG viewBox 101 x 122). */
+.theme-logo__toggle {
+    position: absolute;
+    left: 15.9%;
+    top: 24.7%;
+    width: 22%;
+    height: 18.3%;
+    padding: 0;
+    background-color: transparent;
+    cursor: pointer;
+    transition: box-shadow 150ms ease-in-out;
+
+    &:focus-visible {
+        box-shadow: 0 0 0.5rem 0.125rem $second-tow;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $second-tow;
+        outline-offset: 2px;
+    }
+}

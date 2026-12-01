@@ -1,0 +1,275 @@
+@use 'abstract/variables' as *;
+@use 'abstract/mixins' as *;
+
+:host {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.signup-card {
+    display: flex;
+    flex-direction: column;
+
+    gap: 2rem;
+    padding: 2.5rem 4rem;
+    border-radius: 1.875rem;
+    background-color: $background-primary;
+    border: 1px solid $card-border;
+    box-shadow: $auth-card-shadow;
+    max-width: 37.375rem;
+    width: 100%;
+
+    header {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 88px;
+
+        app-button-back {
+            position: absolute;
+            left: -33px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        app-button-back ::ng-deep .btn-back__img {
+            filter: $back-icon-filter;
+        }
+    }
+
+    h1 {
+        margin: 0;
+        color: $text-secondary;
+        text-align: center;
+        font-size: 3.8125rem;
+        line-height: 1.2;
+
+        &::after {
+            content: '';
+            display: block;
+            width: 5.875rem;
+            height: 0,125rem;
+            margin: 0.625rem auto 0;
+            background: $second-tow;
+        }
+    }
+}
+
+/* Jeder Feldcontainer behält die verfügbare Breite. */
+.input-row {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+
+    input {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        height: 3rem;
+        padding: 0 3rem 0 0.75rem;
+
+        border: 1px solid $search-border;
+        border-radius: 0.625rem;
+        background: $background-primary;
+        color: $text-darkblue;
+        box-shadow: $auth-field-shadow;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+
+        font: inherit;
+        font-size: 20px;
+
+        &:focus {
+            border-color: $signup-field-focus;
+            outline: 2px solid rgb(41 171 226 / 15%);
+            box-shadow: $auth-field-focus-shadow;
+        }
+    }
+
+    &--error input {
+        border-color: $error;
+    }
+
+    .input-icon {
+        position: absolute;
+        top: 1.5rem;
+        right: 1rem;
+        width: 1.5rem;
+        height: 1.5rem;
+        transform: translateY(-50%);
+        pointer-events: none;
+    }
+}
+
+.password-toggle {
+    position: absolute;
+    top: 1.25rem;
+    right: 0.75rem;
+    transform: translateY(-50%);
+
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+
+    border: none;
+    border-radius: 0.25rem;
+    background: transparent;
+    cursor: pointer;
+
+    img {
+        width: 1.5rem;
+        height: 1.5rem;
+        position: absolute;
+        top: 10px;
+        right: 4px;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $second-tow;
+        outline-offset: 2px;
+    }
+}
+
+/* Fehlermeldungen dürfen umbrechen und vergrößern das Formular. */
+.field-error {
+    position: absolute;
+    top: 100%;
+    left: 1rem;
+    margin-top: 0.25rem;
+    color: var(--error);
+    font-size: 0.875rem;
+    line-height: 1;
+}
+
+.signup-card__error {
+    margin: 0;
+    color: $error;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.privacy-row {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    margin: 0.5rem 0 0;
+
+    color: $text-grey;
+    font-size: 16px;
+
+    input[type='checkbox'] {
+        appearance: none;
+        -webkit-appearance: none;
+        flex-shrink: 0;
+        width: 1.25rem;
+        height: 1.25rem;
+        margin: 0;
+
+        background-color: $checkbox-color;
+        cursor: pointer;
+
+        mask: url('../../../../../public/assets/icons/uncheckt.svg') center / contain no-repeat;
+        -webkit-mask: url('../../../../../public/assets/icons/uncheckt.svg') center / contain no-repeat;
+
+        &:checked {
+            mask: url('../../../../../public/assets/icons/checkt.svg');
+            -webkit-mask: url('../../../../../public/assets/icons/checkt.svg');
+        }
+    }
+
+    label {
+        min-width: 0;
+        cursor: pointer;
+    }
+
+    a {
+        color: $link;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    .field-error {
+        flex-basis: 100%;
+        text-align: center;
+    }
+}
+
+app-button-primary {
+    display: flex;
+    justify-content: center;
+}
+
+.button-sing-up {
+    font-size: 21px;
+}
+
+.button-sing-up ::ng-deep .btn-primary {
+    box-shadow: $auth-btn-shadow;
+    transition: background-color 150ms ease, box-shadow 150ms ease;
+
+    &:hover:not(:disabled) {
+        background-color: $auth-btn-hover-bg;
+        box-shadow: $auth-btn-hover-shadow;
+    }
+}
+
+/* Mobile Ansicht bis einschließlich 320px Breite. */
+@media (max-width: 1100px) {
+    .signup-card {
+        width: 100%;
+        min-height: 0;
+        padding: 1.5rem fluid(16, 24);
+        gap: 1.25rem;
+        border-radius: 1.5rem;
+
+        header {
+            min-height: 3.625rem;
+            padding: 0 2.25rem;
+
+            app-button-back {
+                left: 12px;
+            }
+        }
+
+        h1 {
+            font-size: 2.9375rem;
+
+            &::after {
+                width: 4.5rem;
+                margin-top: 10px;
+            }
+        }
+    }
+
+    .input-row input {
+        font-size: 1rem;
+    }
+
+    .privacy-row {
+        margin-top: 16px;
+        gap: 0.25rem;
+
+        input[type='checkbox'] {
+            width: 1.125rem;
+            height: 1.125rem;
+        }
+    }
+
+    .button-sing-up {
+        font-size: 1rem;
+    }
+}

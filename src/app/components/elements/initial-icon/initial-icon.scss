@@ -31,16 +31,18 @@
   }
 
   &.is-header {
-    border: 0.1875rem solid $background-secondary;
+    border: 0.1875rem solid $accent;
     background-color: $background-primary;
-    transition: background-color 100ms;
+    box-shadow: $avatar-shadow;
+    transition: background-color 100ms, box-shadow 150ms;
 
     &:hover {
-      background-color: #e2e6ec;
+      background-color: $avatar-hover-bg;
+      box-shadow: $avatar-hover-shadow;
     }
 
     p {
-      color: $background-secondary;
+      color: $accent;
       font-weight: 700;
       font-size: fluid(14, 20)
     }
