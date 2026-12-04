@@ -42,6 +42,12 @@ $page-max-width: 67.5rem;
     margin: fluid(16, 24) 0 fluid(4, 8) 0;
   }
 
+  h3 {
+    font-size: fluid(18, 24);
+    font-weight: 700;
+    margin: fluid(16, 24) 0 fluid(4, 8) 0;
+  }
+
   .page-head + h2 {
     margin-top: 0;
   }
